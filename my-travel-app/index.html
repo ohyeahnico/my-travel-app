@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的旅遊 App</title>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <style>
+        /* 這裡直接寫 CSS，不用網路下載也能有美感 */
+        body { 
+            margin: 0; 
+            background-color: #f8f5f2; 
+            font-family: sans-serif; 
+            color: #1e293b;
+        }
+        .banner {
+            height: 250px;
+            background-color: #e2e8f0; /* 沒圖片時顯示灰色 */
+            overflow: hidden;
+        }
+        .banner img { width: 100%; height: 100%; object-fit: cover; }
+        .content {
+            background: white;
+            margin-top: -40px;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            padding: 20px;
+            min-height: 500px;
+            position: relative;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+        }
+        .tabs {
+            position: absolute;
+            top: -30px;
+            right: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .tab-btn {
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: #8d775f;
+            color: white;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        .card {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 15px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 5px solid #8d775f;
+        }
+        .flight-card {
+            background: #1e293b;
+            color: white;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+        [v-cloak] { display: none; }
+    </style>
+</head>
+<body>
+
+<div id="app" v-cloak>
+    <div class="banner">
+        <img src="image.png" alt="請確認 image.png 放在同一個資料夾">
+    </div>
+
+    <div class="content">
+        <div class="tabs">
+            <button class="tab-btn" @click="tab = '1'">行</button>
+            <button class="tab-btn" @click="tab = '2'">訊</button>
+        </div>
+
+        <div v-if="tab === '1'">
+            <h2 style="color: #8d775f;">我的行程表</h2>
+            
+            <div class="flight-card">
+                <div style="font-size: 12px; opacity: 0.6;">BR198</div>
+                <div style="display: flex; justify-content: space-between; font-size: 24px; font-weight: bold; margin-top: 10px;">
+                    <span>TPE</span>
+                    <span>✈️</span>
+                    <span>NRT</span>
+                </div>
+            </div>
+
+            <div class="card">
+                <div style="font-weight: bold;">淺草寺</div>
+                <div style="font-size: 12px; color: #999; margin: 5px 0;">🕒 10:00 - 12:00</div>
+                <div style="font-size: 14px; color: #666;">備註：記得買御守</div>
+            </div>
+        </div>
+
+        <div v-else>
+            <h2 style="color: #8d775f;">匯率工具</h2>
+            <div class="card">
+                <p>輸入日幣：</p>
+                <input type="number" v-model="jpy" style="width: 80%; padding: 10px;">
+                <p style="font-weight: bold; color: #8d775f; font-size: 20px;">
+                    ≈ 台幣 {{ Math.round(jpy * 0.21) }} 元
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const { createApp, ref } = Vue;
+    createApp({
+        setup() {
+            const tab = ref('1');
+            const jpy = ref(1000);
+            return { tab, jpy };
+        }
+    }).mount('#app');
+</script>
+
+</body>
+</html>
